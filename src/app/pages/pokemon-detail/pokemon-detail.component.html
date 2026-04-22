@@ -1,0 +1,68 @@
+<div class="pokemon-detail-container">
+  <!-- Back Button -->
+  <button class="back-button" (click)="goBack()">← Back to List</button>
+
+  <!-- Loading State -->
+  <div *ngIf="loading()" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading Pokémon details...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error() && !loading()" class="error-state">
+    <div class="error-icon">⚠️</div>
+    <p class="error-message">{{ error() }}</p>
+    <button class="retry-button" (click)="retry()">Retry</button>
+    <button class="back-button-secondary" (click)="goBack()">Go Back</button>
+  </div>
+
+  <!-- Pokemon Details -->
+  <div *ngIf="pokemon() && !loading() && !error()" class="pokemon-detail">
+    <div class="detail-card">
+      <div class="header">
+        <h1 class="pokemon-name">{{ pokemon()!.name }}</h1>
+        <span class="pokemon-id">#{{ pokemon()!.id.toString().padStart(3, '0') }}</span>
+      </div>
+
+      <div class="content">
+        <div class="image-section">
+          <div class="sprite-container">
+            <img 
+              [src]="pokemon()!.sprites.other['official-artwork'].front_default || pokemon()!.sprites.front_default" 
+              [alt]="pokemon()!.name" 
+              class="pokemon-sprite"
+            />
+          </div>
+        </div>
+
+        <div class="info-section">
+          <div class="types">
+            <h3>Types</h3>
+            <div class="type-badges">
+              <span 
+                *ngFor="let type of pokemon()!.types" 
+                class="type-badge"
+                [style.background-color]="getTypeColor(type.type.name)">
+                {{ type.type.name }}
+              </span>
+            </div>
+          </div>
+
+          <div class="stats">
+            <h3>Physical Attributes</h3>
+            <div class="stat-grid">
+              <div class="stat-item">
+                <span class="stat-label">Height</span>
+                <span class="stat-value">{{ (pokemon()!.height / 10).toFixed(1) }} m</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Weight</span>
+                <span class="stat-value">{{ (pokemon()!.weight / 10).toFixed(1) }} kg</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

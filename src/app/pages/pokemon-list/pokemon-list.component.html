@@ -1,0 +1,56 @@
+<div class="pokemon-list-container">
+  <h1 class="title">Pokédex</h1>
+
+  <!-- Loading State -->
+  <div *ngIf="loading()" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading Pokémon...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error() && !loading()" class="error-state">
+    <div class="error-icon">⚠️</div>
+    <p class="error-message">{{ error() }}</p>
+    <button class="retry-button" (click)="retry()">Retry</button>
+  </div>
+
+  <!-- Pokemon Grid -->
+  <div *ngIf="!loading() && !error()" class="pokemon-grid">
+    <div *ngFor="let poke of pokemon()" class="pokemon-card" (click)="viewPokemonDetail(poke.id)">
+      <div class="pokemon-image">
+        <img [src]="poke.sprite" [alt]="poke.name" />
+      </div>
+      <div class="pokemon-info">
+        <span class="pokemon-id">#{{ poke.id.toString().padStart(3, '0') }}</span>
+        <h3 class="pokemon-name">{{ poke.name }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="!loading() && !error()" class="pagination">
+    <button 
+      class="page-button" 
+      (click)="goToPreviousPage()" 
+      [disabled]="currentPage() === 1">
+      ← Previous
+    </button>
+
+    <div class="page-numbers">
+      <button 
+        *ngFor="let page of getPokemonPages()" 
+        class="page-number" 
+        [class.active]="page === currentPage()"
+        (click)="goToPage(page)">
+        {{ page }}
+      </button>
+    </div>
+
+    <button 
+      class="page-button" 
+      (click)="goToNextPage()" 
+      [disabled]="currentPage() === totalPages">
+      Next →
+    </button>
+  </div>
+</div>
